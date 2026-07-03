@@ -1,0 +1,53 @@
+# CampusGPT Uganda — Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# ─── Core Unsloth stack ────────────────────────────────────────────────────────
+# Unsloth: 2x faster fine-tuning via kernel fusion + memory optimization
+# Install Unsloth FIRST using the one-liner from https://docs.unsloth.ai
+# pip install "unsloth[colab-new] @ git+https://github.com/unslothai/unsloth.git"
+# OR for a stable release:
+# pip install unsloth
+
+# ─── HuggingFace ecosystem ─────────────────────────────────────────────────────
+transformers>=4.40.0          # Model loading, tokenization, generation
+datasets>=2.18.0              # Dataset loading, processing, formatting
+accelerate>=0.28.0            # Multi-GPU training, mixed precision
+peft>=0.10.0                  # LoRA / QLoRA adapter management
+trl>=0.8.6                    # SFTTrainer, RLHF, PPO, DPO utilities
+huggingface_hub>=0.22.0       # Upload models, datasets to HuggingFace Hub
+tokenizers>=0.19.0            # Fast tokenization (Rust-backed)
+evaluate>=0.4.1               # Evaluation metrics (BLEU, ROUGE, etc.)
+bitsandbytes>=0.43.0          # 4-bit / 8-bit quantization backend
+
+# ─── RAG & Embeddings ─────────────────────────────────────────────────────────
+sentence-transformers>=2.7.0  # Embedding models (BGE, Qwen, etc.)
+chromadb>=0.5.0               # Vector database for storing embeddings
+langchain>=0.2.0              # Document loaders, text splitters
+langchain-community>=0.2.0    # PDF loaders, ChromaDB integration
+pypdf>=4.2.0                  # PDF text extraction
+unstructured>=0.14.0          # Advanced PDF/document parsing
+
+# ─── Training utilities ───────────────────────────────────────────────────────
+torch>=2.2.0                  # PyTorch (GPU training backend)
+scikit-learn>=1.4.0           # Metrics, train/test split
+numpy>=1.26.0                 # Numerical operations
+pandas>=2.2.0                 # Data manipulation
+
+# ─── Evaluation ───────────────────────────────────────────────────────────────
+rouge-score>=0.1.2            # ROUGE metric for text quality
+nltk>=3.8.1                   # BLEU score, tokenization
+bert-score>=0.3.13            # BERTScore for semantic similarity
+
+# ─── Frontend ─────────────────────────────────────────────────────────────────
+gradio>=4.25.0                # Web UI framework
+
+# ─── Deployment ───────────────────────────────────────────────────────────────
+vllm>=0.4.0                   # High-throughput LLM inference server
+fastapi>=0.111.0              # REST API for serving
+uvicorn>=0.29.0               # ASGI server
+
+# ─── Utilities ────────────────────────────────────────────────────────────────
+python-dotenv>=1.0.1          # Load .env environment variables
+tqdm>=4.66.0                  # Progress bars
+rich>=13.7.0                  # Beautiful terminal output
+pydantic>=2.7.0               # Data validation
